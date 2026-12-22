@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="GTA Cloud Launcher — облачный игровой центр для Android.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>GTA Cloud Launcher</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151e30;--muted:#aab6ca;--blue:#4d8dff;--line:#26344c}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172746 0,#0b1020 55%);color:#f4f7ff;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    main{max-width:900px;margin:auto;padding:20px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#377dff,#7c4dff);display:grid;place-items:center;font-size:23px}
+    .tag{font-size:12px;color:#b9d1ff;border:1px solid #38517b;border-radius:99px;padding:6px 10px}
+    h1{font-size:clamp(30px,7vw,52px);line-height:1.02;margin:28px 0 10px}.sub{color:var(--muted);max-width:650px;line-height:1.5}
+    .hero{margin:22px 0;border:1px solid #34496d;border-radius:24px;padding:22px;background:linear-gradient(120deg,#172e55,#211c46 70%,#151e30);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-90px;background:#4d8dff22;filter:blur(4px)}
+    .hero h2{margin:0 0 8px;font-size:25px}.hero p{color:#d2def2;max-width:600px;line-height:1.5}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#151e30;border:1px solid var(--line);border-radius:18px;padding:18px}
+    .card h3{margin:0 0 8px;font-size:18px}.card p{margin:8px 0;color:var(--muted);line-height:1.45;font-size:14px}
+    .status{display:inline-block;font-size:12px;border-radius:99px;padding:5px 9px;background:#493a19;color:#ffdc91;margin:2px 0 8px}
+    .status.ok{background:#123d32;color:#9af0d2}.status.info{background:#1b3156;color:#b8d4ff}
+    a.btn,button.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--blue);color:white;text-decoration:none;border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+    a.btn.secondary,button.btn.secondary{background:#263650;border:1px solid #3b5277}
+    .notice{border-left:3px solid #ffbd55;background:#2c261b;padding:13px 15px;border-radius:8px;color:#f5e2bd;line-height:1.5;margin:18px 0}
+    .steps{padding-left:20px;color:var(--muted);line-height:1.65}.foot{color:#7f8da5;font-size:12px;text-align:center;margin-top:28px}
+    .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    @media(min-width:650px){main{padding-top:28px}.hero{padding:30px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><div class="logo">🎮</div><span>GTA CLOUD</span></div>
+    <span class="tag">ANDROID PWA</span>
+  </div>
+
+  <h1>Играй через облако.</h1>
+  <p class="sub">Игровая панель для Android-смартфонов и планшетов. Она открывает официальные сервисы и показывает, где доступен облачный запуск.</p>
+
+  <section class="hero">
+    <span class="tag">ТВОЙ ИГРОВОЙ ЦЕНТР</span>
+    <h2>GTA Cloud Launcher</h2>
+    <p>Один ярлык на главном экране для облачных игр, проверки соединения и быстрого перехода к поддерживаемым сервисам.</p>
+    <div class="row">
+      <button class="btn" id="installBtn" hidden>＋ Установить приложение</button>
+      <a class="btn secondary" href="https://www.speedtest.net/" target="_blank" rel="noopener">Проверить интернет ↗</a>
+    </div>
+  </section>
+
+  <div class="notice"><strong>Важно про GTA VI:</strong> на дату сборки этого приложения GTA VI не поддерживается для прямого облачного запуска на Android. Xbox Cloud Gaming предлагает игру на отдельных поддерживаемых устройствах, но мобильный браузер/Android в этот список не входит. Сам сайт не создаёт облачный сервер и не обходит ограничения сервисов.</div>
+
+  <section class="grid">
+    <article class="card">
+      <h3>Grand Theft Auto VI</h3>
+      <span class="status">Android-стриминг не подтверждён</span>
+      <p>Для запуска требуется поддерживаемое устройство и собственная лицензия игры. Эта PWA не может запустить GTA VI сама по себе.</p>
+      <a class="btn secondary" href="https://www.xbox.com/play" target="_blank" rel="noopener">Открыть Xbox Cloud ↗</a>
+    </article>
+    <article class="card">
+      <h3>Xbox Remote Play</h3>
+      <span class="status info">Нужна своя Xbox Series X|S</span>
+      <p>Это трансляция с твоей консоли, а не облачный компьютер. Проверь официальную поддержку Android и совместимость аккаунта.</p>
+      <a class="btn secondary" href="https://www.xbox.com/consoles/remote-play" target="_blank" rel="noopener">Информация ↗</a>
+    </article>
+    <article class="card">
+      <h3>Интернет и задержка</h3>
+      <span class="status ok">Инструмент проверки</span>
+      <p>Для облачного гейминга важны стабильный Wi‑Fi 5 ГГц, низкая задержка и отсутствие потерь пакетов.</p>
+      <a class="btn secondary" href="https://fast.com/" target="_blank" rel="noopener">Тест скорости ↗</a>
+    </article>
+    <article class="card">
+      <h3>Геймпад DualSense</h3>
+      <span class="status info">Bluetooth / USB</span>
+      <p>Подключи контроллер в настройках Bluetooth Android. Набор поддерживаемых функций зависит от игры и сервиса.</p>
+      <a class="btn secondary" href="https://www.playstation.com/support/hardware/pair-dualsense-controller-bluetooth/" target="_blank" rel="noopener">Как подключить ↗</a>
+    </article>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h3>Установка на Xiaomi Pad 5 и POCO F7 Ultra</h3>
+    <ol class="steps">
+      <li>Размести эту PWA на HTTPS-хостинге (например, GitHub Pages).</li>
+      <li>Открой адрес сайта в Chrome на устройстве Android.</li>
+      <li>Нажми меню Chrome <strong>⋮</strong> → <strong>Установить приложение</strong> или <strong>Добавить на главный экран</strong>.</li>
+      <li>Повтори на втором устройстве — приложение будет доступно на обоих.</li>
+    </ol>
+    <p>Приложение сохраняет оболочку для открытия без интернета. Для облачной игры интернет всё равно обязателен.</p>
+  </section>
+
+  <p class="foot">GTA Cloud Launcher — независимая PWA-концепция, не связана с Rockstar Games, Microsoft или Sony.</p>
+</main>
+<script>
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferredPrompt = e; installBtn.hidden = false;
+  });
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>
